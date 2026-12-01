@@ -600,6 +600,8 @@
     <Compile Include="Parsing\Parsers\AuctionHouseHandler.cs" />
     <Compile Include="Parsing\Parsers\BattlegroundHandler.cs" />
     <Compile Include="Parsing\Parsers\BattlenetModuleHandler.cs" />
+    <Compile Include="Parsing\Parsers\BattlenetRpcCore.cs" />
+    <Compile Include="Parsing\Parsers\BattlenetRpcSchema.Generated.cs" />
     <Compile Include="Parsing\Parsers\CalendarHandler.cs" />
     <Compile Include="Parsing\Parsers\ChannelHandler.cs" />
     <Compile Include="Parsing\Parsers\CharacterHandler.cs" />

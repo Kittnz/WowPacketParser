@@ -12,6 +12,7 @@ using WowPacketParser.Enums.Version;
 using WowPacketParser.Hotfix;
 using WowPacketParser.Misc;
 using WowPacketParser.Parsing;
+using WowPacketParser.Parsing.Parsers;
 using WowPacketParser.Saving;
 using WowPacketParser.SQL;
 using WowPacketParser.Store;
@@ -107,6 +108,16 @@ namespace WowPacketParser.Loading
         {
             if (_compression != FileCompression.None)
                 _tempName = Decompress();
+
+            // Battle.net RPC frame trace written by the server (bnetd Bnet.TraceFile): not a world packet sniff, dump the decoded RPC frames
+            var traceFile = _compression != FileCompression.None ? _tempName : FileName;
+            if (_sniffType == SniffType.Bin && BattlenetRpcTrace.IsTrace(traceFile))
+            {
+                var rpcOut = Path.ChangeExtension(FileName, null) + "_parsed.txt";
+                File.WriteAllText(rpcOut, BattlenetRpcTrace.Dump(traceFile));
+                Trace.WriteLine(_logPrefix + " Battle.net RPC trace decoded to " + rpcOut);
+                return;
+            }
 
             switch (_dumpFormat)
             {
